@@ -1,37 +1,28 @@
-coming soon!
-
-```javascript
-var s = "JavaScript syntax highlighting";
-alert(s);
-```
 
 ```C#
-[TestMethod]
-		public void HasherBasicUsage()
-		{
-			// Arrange
-			string message = "Hash Test";
-			string hashSha256Expected = "a091c02972cf73649dcb7ef912ef9ee40071ced5b36cfccb0960e8fa2db3cb5a";
+// Create the default Hasher SHA256 & example of user defined algorithm 
+			// ( You can use all the .Net Cryptography Hashers or write your own custom hashers)
+			Hasher sha256 = new Hasher();
+			Hasher sha512 = new Hasher(SHA512.Create());
 
-			// Act
-			Hasher hasher = new Hasher();
-			string hash = hasher.Hash(message);
+			// Create Hashes that return a hexidecimal string fingerprint (Ex. a091c02972cf73649dcb7ef912ef9ee40071ced5b36cfccb0960e8fa2db3cb5a)
+			string hashString = sha256.Hash(message);
+			string hashBytes = sha256.Hash(new byte[] { 1, 2, 3 });
+			string hashStream = sha256.Hash(File.OpenRead(fileName));
+			string hashFile = sha256.HashFile(message);
+			string hashMulti = sha256.MultiHash(message, 1000); // 1000 iterations
 
-			// Assert
-			Assert.IsTrue(hash.Equals(hashSha256Expected));
-		}
-```
-[TestMethod]
-		public void HasherBasicUsage()
-		{
-			// Arrange
-			string message = "Hash Test";
-			string hashSha256Expected = "a091c02972cf73649dcb7ef912ef9ee40071ced5b36cfccb0960e8fa2db3cb5a";
+			// Create Hashes that return a byte array of the hash signature
+			byte[] hashedBytes = sha256.HashToBytes(new byte[] { 1, 2, 3 });
+			byte[] hashedFileStream = sha256.HashToBytes(File.OpenRead(fileName));
+			byte[] hashedString = sha256.HashToBytes(message);
+			
+			// Takes approx 500ms ideal for adding complexity
+			string hashSecure = sha256.SecureHash(message,500); 
 
-			// Act
-			Hasher hasher = new Hasher();
-			string hash = hasher.Hash(message);
+			// Hashes every file in a directory and return a single hash
+			string hashFullDirectory = sha256.HashDirectoryTree(directoryRoot);
 
-			// Assert
-			Assert.IsTrue(hash.Equals(hashSha256Expected));
-		}
+			// Compares 2 diretories for Equality based on all file contents in directory
+			bool match = sha256.CompareDirectoryHashSignatures(directoryRoot, directoryRoot2);
+'''
