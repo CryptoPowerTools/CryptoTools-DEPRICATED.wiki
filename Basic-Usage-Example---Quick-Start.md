@@ -1,28 +1,28 @@
 
 ```C#
 // Create the default Hasher SHA256 & example of user defined algorithm 
-			// ( You can use all the .Net Cryptography Hashers or write your own custom hashers)
-			Hasher sha256 = new Hasher();
-			Hasher sha512 = new Hasher(SHA512.Create());
+// ( You can use all the .Net Cryptography Hashers or write your own custom hashers)
+Hasher sha256 = new Hasher();
+Hasher sha512 = new Hasher(SHA512.Create());
 
-			// Create Hashes that return a hexidecimal string fingerprint (Ex. a091c02972cf73649dcb7ef912ef9ee40071ced5b36cfccb0960e8fa2db3cb5a)
-			string hashString = sha256.Hash(message);
-			string hashBytes = sha256.Hash(new byte[] { 1, 2, 3 });
-			string hashStream = sha256.Hash(File.OpenRead(fileName));
-			string hashFile = sha256.HashFile(message);
-			string hashMulti = sha256.MultiHash(message, 1000); // 1000 iterations
+// Create Hashes that return a hexidecimal string fingerprint (Ex. a091c02972cf73649dcb7ef912ef9ee40071ced5b36cfccb0960e8fa2db3cb5a)
+string hashString = sha256.Hash(message);
+string hashBytes = sha256.Hash(new byte[] { 1, 2, 3 });
+string hashStream = sha256.Hash(File.OpenRead(fileName));
+string hashFile = sha256.HashFile(message);
+string hashMulti = sha256.MultiHash(message, 1000); // 1000 iterations
 
-			// Create Hashes that return a byte array of the hash signature
-			byte[] hashedBytes = sha256.HashToBytes(new byte[] { 1, 2, 3 });
-			byte[] hashedFileStream = sha256.HashToBytes(File.OpenRead(fileName));
-			byte[] hashedString = sha256.HashToBytes(message);
+// Create Hashes that return a byte array of the hash signature
+byte[] hashedBytes = sha256.HashToBytes(new byte[] { 1, 2, 3 });
+byte[] hashedFileStream = sha256.HashToBytes(File.OpenRead(fileName));
+byte[] hashedString = sha256.HashToBytes(message);
 			
-			// Takes approx 500ms ideal for adding complexity
-			string hashSecure = sha256.SecureHash(message,500); 
+// Takes approx 500ms ideal for adding complexity
+string hashSecure = sha256.SecureHash(message,500); 
 
-			// Hashes every file in a directory and return a single hash
-			string hashFullDirectory = sha256.HashDirectoryTree(directoryRoot);
+// Hashes every file in a directory and return a single hash
+string hashFullDirectory = sha256.HashDirectoryTree(directoryRoot);
 
-			// Compares 2 diretories for Equality based on all file contents in directory
-			bool match = sha256.CompareDirectoryHashSignatures(directoryRoot, directoryRoot2);
+// Compares 2 diretories for Equality based on all file contents in directory
+bool match = sha256.CompareDirectoryHashSignatures(directoryRoot, directoryRoot2);
 '''
