@@ -30,3 +30,19 @@ string hashFullDirectory = sha256.HashDirectoryTree(directoryRoot);
 // Compares 2 diretories for Equality based on all file contents in directory
 bool match = sha256.CompareDirectoryHashSignatures(directoryRoot, directoryRoot2);
 '''
+
+# PasswordHasher
+Creates Secure Password Hashes using the .NET Cryptography Api. The PasswordHash method uses a Salt and Pepper that is configured in the options object. When you call the PasswordCheck method it will handle building up the Salt & Pepper for you. 
+```C#
+// Create password -> SecureString -> CryptpString
+string password = "My Passord";
+PasswordHasher hasher = new PasswordHasher();
+SecureString securePassword = CryptoString.StringToSecureString(password);
+CryptoString cryptoPassword = new CryptoString(securePassword);
+
+// Create the Hash
+string hash = hasher.PasswordHash(cryptoPassword);
+
+// Check the password against the hash, salt and pepper
+bool valid = hasher.PasswordCheck(cryptoPassword, hash);
+'''
