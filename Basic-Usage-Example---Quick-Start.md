@@ -1,3 +1,5 @@
+# Hasher
+Creates Hashes using the .NET Cryptography Api. This is a Facade class using the Defaults or you can customize it by passing in a custom Hasher Algorithm object.
 
 ```C#
 // Create the default Hasher SHA256 & example of user defined algorithm 
