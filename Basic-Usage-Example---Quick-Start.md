@@ -1,7 +1,7 @@
 # Hasher
-Creates Hashes using the .NET Cryptography Api. This is a Facade class using the Defaults or you can customize it by passing in a custom Hasher Algorithm object. 
+Creates Hashes using the **.NET Cryptography Api**. This is a _Facade _class using the Defaults or you can customize it by passing in a custom **Hasher Algorithm** object. 
 
-Hasher is a high level wrapper that makes hashing almost anything very quick, easy to read and debug.
+**Hasher **is a high level wrapper that makes hashing almost anything very quick, easy to read and debug.
 
 ```C#
 // Create the default Hasher SHA256 & example of user defined algorithm 
@@ -32,9 +32,9 @@ bool match = sha256.CompareDirectoryHashSignatures(directoryRoot, directoryRoot2
 ```
 
 # PasswordHasher
-Creates Secure Password Hashes using the .NET Cryptography Api. The PasswordHash method uses a Salt and Pepper that is configured in the options object. When you call the PasswordCheck method it will handle building up the Salt & Pepper for you. 
+Creates Secure Password Hashes using the **.NET Cryptography Api**. The **PasswordHash **method uses a Salt and Pepper that is configured in the options object. When you call the **PasswordCheck **method it will handle building up the Salt & Pepper for you. 
 
-PasswordHasher handles all the behind the scenes cyptography & business logic to hash in the salt and check against multiple pepper characters for you. Very clean and simple single line of code makes your application layer easy to read and maintain. 
+**PasswordHasher **handles all the behind the scenes cryptography & business logic to hash in the salt and check against multiple pepper characters for you. Very clean and simple single line of code makes your application layer easy to read and maintain. 
 
 
 ```C#
