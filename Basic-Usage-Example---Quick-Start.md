@@ -34,6 +34,8 @@ bool match = sha256.CompareDirectoryHashSignatures(directoryRoot, directoryRoot2
 # PasswordHasher
 Creates Secure Password Hashes using the .NET Cryptography Api. The PasswordHash method uses a Salt and Pepper that is configured in the options object. When you call the PasswordCheck method it will handle building up the Salt & Pepper for you. 
 
+PasswordHasher handles all the behind the scenes cyptography & business logic to hash in the salt and check against multiple pepper characters for you. Very clean and simple single line of code makes your application layer easy to read and maintain. 
+
 
 ```C#
 // Create password -> SecureString -> CryptpString
