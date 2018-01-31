@@ -1,4 +1,4 @@
-Crypto Power Tools - C# / .Net Framework Developer re-usable libraries & tools for creating powerful, lightweight, secure, private... block-chain applications. 
+**Crypto Power Tools** - _C# / .Net Framework_ Developer re-usable libraries & tools for creating powerful, lightweight, secure, private... block-chain applications. 
 
 We are developing these foundation components as building blocks to server both productivity benefits and transparency to our clients and customers. We hope that by sharing this source we can build trust in the community with the benefit of helping other projects to incorporate tested, proven software components into their own solutions.
 
