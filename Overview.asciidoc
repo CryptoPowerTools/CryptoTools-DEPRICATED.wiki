@@ -1,0 +1,1 @@
+CryptoTools is a lite weight, powerful and easy to use C# / .NET class library to make it easy to create private, secure and flexible applications and software components with minimal dependencies.
